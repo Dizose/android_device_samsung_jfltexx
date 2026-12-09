@@ -11,6 +11,17 @@ the `jf` kernel tree, and the matching proprietary files extracted from a
 supported device or firmware. Proprietary binaries are not included here.
 SELinux is permissive in the current diagnostic build.
 
+Source dependencies for this port:
+
+- [`jf-common`](https://github.com/Dizose/android_device_samsung_jf-common), branch `main`
+- [`qcom-common`](https://github.com/Dizose/android_device_samsung_qcom-common), branch `main`
+- [`jf` kernel](https://github.com/Dizose/android_kernel_samsung_jf/tree/android-16-wip), branch `android-16-wip`
+
+The current diagnostic ROM also contains local Android platform changes in
+ART, Bionic, graphics, init and netd. These repositories alone do not
+reproduce the current ROM ZIP. A successful `sys.boot_completed=1` has not
+been observed on the phone.
+
 ## Spec Sheet
 
 | Feature                 | Specification                     |
