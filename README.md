@@ -2,25 +2,37 @@
 
 ## Android 16 development status
 
-Experimental LineageOS 23.2 port for GT-I9505. The source builds and reaches
-the boot animation, but a completed Android boot has not been verified yet.
-This branch is for development and debugging, not a confirmed working release.
+Experimental LineageOS 23.2 (Android 16) port for GT-I9505. **It boots to the
+home screen and is usable for testing**, but it is not a stable release.
+SELinux is permissive.
 
-The build also needs the Samsung `jf-common` and `qcom-common` device trees,
-the `jf` kernel tree, and the matching proprietary files extracted from a
-supported device or firmware. Proprietary binaries are not included here.
-SELinux is permissive in the current diagnostic build.
+Status (December 2026):
+
+| Area | State |
+| :--- | :--- |
+| Boot, UI, adb | Works (ART forced to CC GC: kernel 3.4 has no userfaultfd) |
+| Wi-Fi | Works; SDIO capped at SDR50 96 MHz against CMD53 timeouts under load |
+| Bluetooth | HIDL 1.1 service runs; the Bluetooth app still crashes sometimes |
+| Mobile radio | AIDL radio via cuttlefish-based libril + RIL v11 compat layer; registers emergency-only without a SIM. Calls, SMS and data with a SIM are untested |
+| Camera | HAL1 blob via HAL3on1 adapter; both cameras enumerate and preview streams. Photo/video capture not verified |
+| Audio | Speaker playback and UI sounds work |
+| GPS | HIDL 1.0 passthrough, not verified |
+| Video | Hardware decoder is H.264 only; VP9 in browsers is software and slow at 1080p |
+| GApps / Magisk | MindTheGapps 16.0 arm and Magisk 31.1 install and run (2 GB RAM is tight) |
+
+Extra features: S4 Kernel app (CPU/GPU/IO tuning with a boot guard),
+1998/2106 MHz CPU steps (off by default), 1 GiB zram.
 
 Source dependencies for this port:
 
 - [`jf-common`](https://github.com/Dizose/android_device_samsung_jf-common), branch `main`
 - [`qcom-common`](https://github.com/Dizose/android_device_samsung_qcom-common), branch `main`
 - [`jf` kernel](https://github.com/Dizose/android_kernel_samsung_jf/tree/android-16-wip), branch `android-16-wip`
+- Platform patches (ART, Bionic, init, netd, frameworks, libmeminfo, ...):
+  `jf-common/patches/`, one `git diff` per source project
 
-The current diagnostic ROM also contains local Android platform changes in
-ART, Bionic, graphics, init and netd. These repositories alone do not
-reproduce the current ROM ZIP. A successful `sys.boot_completed=1` has not
-been observed on the phone.
+Proprietary binaries are not included; extract them from a supported device
+or firmware.
 
 ## Spec Sheet
 
