@@ -23,15 +23,21 @@ include vendor/samsung/jfltexx/BoardConfigVendor.mk
 TARGET_OTA_ASSERT_DEVICE := jflte,jfltecan,jfltetmo,jfltexx,jgedlte
 
 # Kernel
+ifneq ($(JF_MAINLINE_KERNEL),true)
 # kernel/samsung/jf implements ARM syscall 385 even on Linux 3.4.
 BOARD_KERNEL_CMDLINE += androidboot.jf_memfd_backport=1
+endif
 ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
 BOARD_KERNEL_CMDLINE += androidboot.s4_bootdiag=1
 else
 BOARD_KERNEL_CMDLINE += androidboot.s4_bootdiag=0
 endif
 # LineageOS 23.2 merges variant settings through kernel config fragments.
+# The fragment is for the 3.4 kernel (MACH_JF_EUR, ES325 firmware); the
+# mainline kernel describes the board in its device tree instead.
+ifneq ($(JF_MAINLINE_KERNEL),true)
 TARGET_KERNEL_CONFIG_EXT += device/samsung/jfltexx/configs/kernel/jfltexx.config
+endif
 
 # This device has no standalone vendor partition; keep kernel modules in system.
 NEED_KERNEL_MODULE_SYSTEM := true
