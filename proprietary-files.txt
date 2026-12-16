@@ -28,7 +28,7 @@ vendor/lib/libmmcamera_wavelet_lib.so|38ee3ff7c69486cf96cba754cf1d162a1934256d;D
 vendor/lib/libmmjpeg_interface.so|af77fdad462a84fc3ca5c6a9852e3d213c31b46c;DISABLE_DEPS
 vendor/lib/libmmstillomx.so|a000b3a5c8b0f0bebf4c8b44d583fa624b089bb8;DISABLE_DEPS
 vendor/lib/liboemcamera.so|acbd246e7d5df05e74b7e9a632e5a2dee57c7a13;DISABLE_DEPS
-vendor/lib/libvdis.so|56a15a4141ea0bcf765ff1e6e5a60aebc822c9dd;DISABLE_DEPS
+vendor/lib/libvdis.so|56a15a4141ea0bcf765ff1e6e5a60aebc822c9dd|caf7fd6ebead37d44442a63eb9804cced396f172;DISABLE_DEPS
 
 # Camera chromatix
 vendor/lib/libchromatix_imx074_default_video.so|e0b2a4c9d660c9038e5e2801cab84faff39c53a6;DISABLE_DEPS
