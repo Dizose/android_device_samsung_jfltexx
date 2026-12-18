@@ -14,6 +14,14 @@
 # limitations under the License.
 
 # Inherit from those products. Most specific first.
+# Mainline kernel: no HIDL media HALs. base_vendor.mk (inherited below) adds
+# OMX and CAS 1.2 for shipping API levels up to 33 (this device: 18); FCM
+# 202504 rejects them. Codecs come from media.swcodec (C2).
+ifeq ($(JF_MAINLINE_KERNEL),true)
+TARGET_SUPPORTS_OMX_SERVICE := false
+TARGET_REQUIRES_HIDL_CAS_HAL := false
+endif
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from jfltexx device
