@@ -40,4 +40,8 @@ TARGET_KERNEL_CONFIG_EXT += device/samsung/jfltexx/configs/kernel/jfltexx.config
 endif
 
 # This device has no standalone vendor partition; keep kernel modules in system.
+# The mainline kernel installs them to /vendor/lib/modules (in system too),
+# where ueventd loads them by modalias.
+ifneq ($(JF_MAINLINE_KERNEL),true)
 NEED_KERNEL_MODULE_SYSTEM := true
+endif
